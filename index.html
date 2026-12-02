@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK B2B Trigger Feed — daily insolvency &amp; planning/HMO triggers</title>
+<meta name="description" content="A daily UK B2B trigger intelligence feed: corporate insolvency + secured-lender triggers, and council planning/HMO triggers, enriched with Companies House. 7-day free sample.">
+<!--
+  ============================================================
+  SETUP FOR ROBBIE — 2 minutes, £0
+  1. Edit the CONFIG block in the <script> at the bottom of this file:
+       CONTACT_EMAIL  -> the email address you want requests to go to
+       STRIPE_BOTH / STRIPE_INSOLVENCY / STRIPE_PLANNING -> your Stripe Payment Links
+         (optional; leave as "" to hide the "Join" buttons and keep email-only)
+  2. Until CONTACT_EMAIL is changed, a yellow "setup needed" bar shows at the top.
+  3. Every number and sample row below is taken from the live run of 2 Dec 2026
+     (window 25 Nov - 2 Dec 2026). Re-check before changing any figure.
+  ============================================================
+-->
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a33; --panel2:#17213f; --ink:#e8ecf8; --mute:#9aa6c7;
+    --line:#26325a; --accent:#5eead4; --accent2:#818cf8; --warn:#fde68a; --good:#86efac;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  #setup{display:none;background:var(--warn);color:#3b2f00;font-size:14px;padding:8px 20px;text-align:center;font-weight:600}
+  header.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{font-weight:800;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;border:1px solid transparent;cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07101f}
+  .btn.primary:hover{text-decoration:none;filter:brightness(1.08)}
+  .btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn.ghost:hover{text-decoration:none;border-color:var(--accent)}
+  .hero{padding:56px 0 40px}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:4px 10px;border-radius:99px;background:var(--panel)}
+  h1{font-size:clamp(32px,5.4vw,56px);line-height:1.06;letter-spacing:-.03em;margin:18px 0 16px}
+  h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:19px;color:var(--mute);max-width:720px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:36px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat b{display:block;font-size:30px;letter-spacing:-.02em}
+  .stat span{color:var(--mute);font-size:13px}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--mute);margin:0 0 24px;max-width:760px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h3{margin:6px 0 8px;font-size:21px}
+  .tag{font-size:12px;color:var(--accent2);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  ul.tick{list-style:none;padding:0;margin:12px 0 0}
+  ul.tick li{padding-left:24px;position:relative;margin:7px 0;color:#d5dcf2}
+  ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:800}
+  .who{margin-top:14px;font-size:14px;color:var(--mute)}
+  .who b{color:var(--ink)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--panel2);color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#1c2a52;color:#bcd0ff;white-space:nowrap}
+  .pill.red{background:#3a1d2b;color:#ffb4c2} .pill.amber{background:#3a2f12;color:#ffd98a} .pill.green{background:#143326;color:#9af0bd}
+  .note{font-size:13px;color:var(--mute);margin-top:10px}
+  .price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+  .plan.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .plan .badge{position:absolute;top:-12px;right:18px;background:var(--accent);color:#07101f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+  .amt{font-size:42px;font-weight:800;letter-spacing:-.03em}
+  .amt small{font-size:15px;color:var(--mute);font-weight:500}
+  .plan .btn{margin-top:16px;width:100%;text-align:center}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--mute);margin:10px 0 0}
+  footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+  .closing{background:linear-gradient(135deg,#10234a,#1a1550);border:1px solid var(--line);border-radius:20px;padding:34px;text-align:center}
+  .closing h2{margin-bottom:10px}
+  @media(max-width:560px){.hero{padding-top:30px}.amt{font-size:36px}}
+</style>
+</head>
+<body>
+
+<div id="setup">⚠ Setup needed: open <code>landing/index.html</code> and set <code>CONTACT_EMAIL</code> (and optional Stripe Payment Links) in the CONFIG block at the bottom. This bar disappears once done.</div>
+
+<div class="wrap">
+  <header class="nav">
+    <div class="logo">UK&nbsp;<span>Trigger</span>&nbsp;Feed</div>
+    <a class="btn ghost js-sample" href="#sample-cta">Request 7-day sample</a>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">Daily UK B2B trigger intelligence</span>
+    <h1>Know who is in trouble — and who is about to build — <em>before your competitors do</em>.</h1>
+    <p class="lede">A daily feed of fresh UK public-record triggers, enriched with Companies House (SIC, directors, outstanding charges and named lenders) and scored 0–100 so the best leads land first. Two tracks: <b>insolvency &amp; secured-lender triggers</b> and <b>planning &amp; HMO triggers</b>.</p>
+    <div class="cta">
+      <a class="btn primary js-sample" href="#sample-cta">Request 7-day sample digest</a>
+      <a class="btn ghost" href="#sample">See real sample leads ↓</a>
+    </div>
+
+    <div class="stats" aria-label="Live run statistics">
+      <div class="stat"><b>1,564</b><span>UK corporate insolvency notices, 25 Nov – 2 Dec 2026</span></div>
+      <div class="stat"><b>53</b><span>with outstanding secured charges (named lenders)</span></div>
+      <div class="stat"><b>784</b><span>high-value planning matches from 2,133 new applications</span></div>
+      <div class="stat"><b>15</b><span>new HMO / C4 applications in the same week</span></div>
+    </div>
+    <p class="note">Figures are from one real 7-day run (25 Nov – 2 Dec 2026, generated 2 Dec 2026). Not projections.</p>
+  </div>
+</div>
+
+<section id="tracks"><div class="wrap">
+  <h2>Two tracks. Pick the one your pipeline needs.</h2>
+  <p class="sub">Each digest is built from official public registers and updated every morning. Corporate notices only — personal bankruptcies are excluded and private individuals are redacted.</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">Track 1</span>
+      <h3>UK Insolvency &amp; Secured-Lender Triggers</h3>
+      <p>Fresh London Gazette corporate insolvency notices matched to Companies House — so you see the lender, the sector and the directors, not just a name.</p>
+      <ul class="tick">
+        <li>Administrations, winding-up petitions &amp; orders, liquidator appointments, creditors' meetings</li>
+        <li>Outstanding charges with named secured lenders (asset-recovery / refinance angle)</li>
+        <li>SIC code, registered office, active directors, incorporation date</li>
+        <li>Petition hearing dates and appointed practitioner where published</li>
+      </ul>
+      <p class="who"><b>Built for:</b> turnaround advisors, insolvency practitioners, ABL / invoice-finance brokers, commercial restructuring lawyers.</p>
+      <p class="who"><b>This week:</b> 509 liquidator appointments · 474 winding-up resolutions · 140 petitions · 99 winding-up orders · 41 administrations.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Track 2</span>
+      <h3>UK Planning &amp; HMO Triggers</h3>
+      <p>New applications from UK council planning registers, filtered for value, with applicant and agent read from council Idox portals and companies enriched via Companies House.</p>
+      <ul class="tick">
+        <li>New-build, change of use, extensions/lofts, HMO / C4, solar / heat pump / EV</li>
+        <li>Unit counts, status, council reference and direct council-record link</li>
+        <li>Company applicants matched to Companies House (SIC, directors, outstanding charges)</li>
+        <li>Named agent / architect firms where the portal publishes them</li>
+      </ul>
+      <p class="who"><b>Built for:</b> HMO mortgage brokers, development-finance brokers, planning consultants, property sourcers.</p>
+      <p class="who"><b>This week:</b> 531 extension/loft · 166 new-build residential · 114 change of use/commercial · 66 solar/EV · 15 HMO/C4.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="sample"><div class="wrap">
+  <h2>Real sample leads from the 2 Dec 2026 run</h2>
+  <p class="sub">Every row below is a genuine public record from this week's feed, with a link to the original source. Private individuals are redacted.</p>
+
+  <h3 style="margin:22px 0 10px">Track 1 — Insolvency &amp; secured-lender triggers</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Company (CH no.)</th><th>Trigger</th><th>Sector (SIC)</th><th>Outstanding charges / lenders</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><b>Britten-Norman Aerospace Ltd</b><br><span class="note">06401337 · Isle of Wight</span></td>
+          <td><span class="pill red">Administration</span> 1 Dec<br><span class="note">PricewaterhouseCoopers LLP</span></td>
+          <td>30300 Air &amp; spacecraft manufacture</td>
+          <td>1 outstanding (Beechlands Enterprises LTD)</td>
+          <td><a href="https://www.thegazette.co.uk/notice/5264184">Gazette 5264184</a></td></tr>
+      <tr><td><b>HC Mobility Ltd</b><br><span class="note">05817381 · Swindon</span></td>
+          <td><span class="pill amber">Winding-up petition</span> 1 Dec<br><span class="note">HMRC · hearing 2 Dec</span></td>
+          <td>49390 Other passenger land transport</td>
+          <td>2 outstanding (Bizcap Limited; Optimum SME Finance Limited)</td>
+          <td><a href="https://www.thegazette.co.uk/notice/5265050">Gazette 5265050</a></td></tr>
+      <tr><td><b>Poundland Ltd</b><br><span class="note">02495645 · Walsall</span></td>
+          <td><span class="pill red">Administration</span> 30 Nov<br><span class="note">AlixPartners UK LLP</span></td>
+          <td>47190 Non-specialised retail</td>
+          <td>9 outstanding (incl. 1903 Partners, LLC; Barclays Bank PLC; PEU (TRE) Limited)</td>
+          <td><a href="https://www.thegazette.co.uk/notice/5262558">Gazette 5262558</a></td></tr>
+      <tr><td><b>Adams Leisure Ltd</b><br><span class="note">07188306 · London EC2A</span></td>
+          <td><span class="pill amber">Winding-up petition</span> 1 Dec<br><span class="note">EDF Energy Customers Ltd · hearing 16 Dec</span></td>
+          <td>56101 / 56302 Restaurants, pubs &amp; bars</td>
+          <td>2 outstanding (Barclays Bank PLC; Barclays Security Trustee Limited)</td>
+          <td><a href="https://www.thegazette.co.uk/notice/5264943">Gazette 5264943</a></td></tr>
+      <tr><td><b>Bennett Architectural Aluminium Solutions Ltd</b><br><span class="note">00668250 · Staffordshire</span></td>
+          <td><span class="pill red">Administration</span> 1 Dec</td>
+          <td>43999 Specialised construction</td>
+          <td>2 outstanding (incl. Bibby Financial Services Limited)</td>
+          <td><a href="https://www.thegazette.co.uk/notice/5264123">Gazette 5264123</a></td></tr>
+      <tr><td><b>JJKS Estates Ltd</b><br><span class="note">SC408193 · Dundee</span></td>
+          <td><span class="pill amber">Winding-up petition</span> 1 Dec<br><span class="note">TotalEnergies Gas &amp; Power Ltd</span></td>
+          <td>82990 Business support services</td>
+          <td>24 outstanding (incl. Bank of Scotland PLC; MS Lending Group Limited)</td>
+          <td><a href="https://www.thegazette.co.uk/notice/5263246">Gazette 5263246</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin:30px 0 10px">Track 2 — Planning &amp; HMO triggers</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Council / ref</th><th>Proposal</th><th>Applicant / agent</th><th>Received · status</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><b>Epsom &amp; Ewell</b><br><span class="note">26/01376/OUT</span></td>
+          <td><span class="pill green">New-build</span> Outline for up to <b>499 dwellings</b> (C3) incl. affordable housing, Reigate Road, Ewell KT17</td>
+          <td>Applicant redacted (individual / unincorporated)<br><span class="note">Agent: Marrons</span></td>
+          <td>30 Nov · Awaiting decision</td>
+          <td><a href="https://eplanning.epsom-ewell.gov.uk/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TPB2Y7GYLC500">Council record</a></td></tr>
+      <tr><td><b>Blaby</b><br><span class="note">26/04/EIASCR</span></td>
+          <td><span class="pill green">New-build</span> EIA screening opinion for up to <b>295 dwellings</b>, Countesthorpe, Leicestershire</td>
+          <td>Gladman Developments Ltd (03341567)<br><span class="note">2 outstanding charges: Lloyds Bank PLC</span></td>
+          <td>27 Nov · Awaiting decision</td>
+          <td><a href="https://pa.blaby.gov.uk/online-applications/applicationDetails.do?keyVal=TP5ZCBCY02C00&amp;activeTab=summary">Council record</a></td></tr>
+      <tr><td><b>Mole Valley</b><br><span class="note">MO/2026/01822</span></td>
+          <td><span class="pill">Change of use</span> Certificate of lawfulness (commencement of works) for office → <b>166 residential units</b>, Pixham Lane, Dorking RH4</td>
+          <td>—</td>
+          <td>26 Nov · Live</td>
+          <td><a href="https://molevalley-publicportal.statmap.co.uk/horizoNext/publicportal/planningapplications/131468">Council record</a></td></tr>
+      <tr><td><b>Buckinghamshire</b><br><span class="note">PL/26/09767/OA</span></td>
+          <td><span class="pill green">New-build</span> Outline for <b>12 dwellings</b>, Chalfont St Giles</td>
+          <td>Westbourne Group Limited (10166000)<br><span class="note">1 outstanding charge: National Westminster Bank PLC · Agent: Woolf Bond Planning</span></td>
+          <td>26 Nov · Registered</td>
+          <td><a href="https://publicaccess.buckinghamshire.gov.uk/online-applications/applicationDetails.do?keyVal=TP3YZIESGJS00&amp;activeTab=summary">Council record</a></td></tr>
+      <tr><td><b>Barnet</b><br><span class="note">26/4287/FUL</span></td>
+          <td><span class="pill amber">HMO</span> Change of use C3 dwelling → <b>6-bed, 6-person HMO</b> (Class C4), NW2</td>
+          <td>Applicant redacted<br><span class="note">Agent: Ace Engineering Solutions</span></td>
+          <td>27 Nov · Pending consideration</td>
+          <td><a href="https://publicaccess.barnet.gov.uk/online-applications/applicationDetails.do?keyVal=TP4KXHJIJRD00&amp;activeTab=summary">Council record</a></td></tr>
+      <tr><td><b>Haringey</b><br><span class="note">HGY/2026/3245</span></td>
+          <td><span class="pill amber">HMO</span> Rear extensions, dormer and conversion of upper floors to a <b>7-room HMO</b>, N8</td>
+          <td>Applicant redacted</td>
+          <td>25 Nov · Under consultation</td>
+          <td><a href="https://publicregister.haringey.gov.uk/pr/s/planning-application/a0iP200000LY4MrIAL">Council record</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Depth varies by record: this week 147 insolvency notices carry full Companies House enrichment (SIC, directors, charges) and 378 planning applications have applicant/agent read from the council portal. The feed tells you exactly which fields are present on every lead.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid2">
+    <div class="card"><h3>1 · Collect</h3><p>Every morning we pull new corporate insolvency notices and new council planning applications from official public registers.</p></div>
+    <div class="card"><h3>2 · Enrich</h3><p>Companies are matched to Companies House for SIC code, directors, incorporation date and outstanding charges with named lenders.</p></div>
+    <div class="card"><h3>3 · Score</h3><p>Each lead is scored 0–100 and tagged with who should care (e.g. “Development finance / bridging”, “Turnaround / IP / debt advisor”).</p></div>
+    <div class="card"><h3>4 · Deliver</h3><p>You get a clean daily digest plus CSV / JSON export you can drop straight into your CRM. Source links on every row.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Founding Member pricing</h2>
+  <p class="sub">Early subscribers lock in the founding rate. Monthly, cancel any time. Start with a free 7-day sample first.</p>
+  <div class="price">
+    <div class="plan">
+      <span class="tag">Track 1</span>
+      <h3 style="margin:6px 0">Insolvency &amp; Secured-Lender</h3>
+      <div class="amt">£199<small> /month</small></div>
+      <ul class="tick"><li>Daily corporate insolvency digest</li><li>Charges, lenders, directors, SIC</li><li>CSV / JSON export</li></ul>
+      <a class="btn ghost js-join" data-plan="insolvency" href="#sample-cta">Join Track 1</a>
+    </div>
+    <div class="plan best">
+      <span class="badge">BEST VALUE</span>
+      <span class="tag">Both tracks</span>
+      <h3 style="margin:6px 0">Full UK Trigger Feed</h3>
+      <div class="amt">£299<small> /month</small></div>
+      <ul class="tick"><li>Insolvency + Planning/HMO digests</li><li>Save £99 a month vs. buying separately</li><li>CSV / JSON export</li></ul>
+      <a class="btn primary js-join" data-plan="both" href="#sample-cta">Join both tracks</a>
+    </div>
+    <div class="plan">
+      <span class="tag">Track 2</span>
+      <h3 style="margin:6px 0">Planning &amp; HMO</h3>
+      <div class="amt">£199<small> /month</small></div>
+      <ul class="tick"><li>Daily planning &amp; HMO digest</li><li>Applicant / agent + Companies House data</li><li>CSV / JSON export</li></ul>
+      <a class="btn ghost js-join" data-plan="planning" href="#sample-cta">Join Track 2</a>
+    </div>
+  </div>
+  <p class="note">Prices exclude VAT where applicable.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Where does the data come from?</summary><p>Track 1 uses London Gazette corporate insolvency notices matched to Companies House records. Track 2 uses UK council planning registers, with applicant and agent read from council Idox portals and companies matched to Companies House. Every lead links back to its original public source.</p></details>
+  <details><summary>Do you include personal data?</summary><p>No personal bankruptcies are included, and private individual applicants are redacted. Company directors shown are the public officers listed at Companies House.</p></details>
+  <details><summary>What do I get in the free 7-day sample?</summary><p>The daily digest for the track(s) you choose, delivered each morning at 06:30 GMT for 7 days, with the CSV export. No card needed.</p></details>
+  <details><summary>Can I get a custom filter (region, sector, size)?</summary><p>Yes — tell us your patch (e.g. “Scotland, manufacturing” or “London HMOs”) and we will tune the digest to it.</p></details>
+</div></section>
+
+<section id="sample-cta"><div class="wrap">
+  <div class="closing">
+    <h2>Get the next 7 morning digests free</h2>
+    <p class="sub" style="margin:0 auto 20px">Tell us which track you want and your patch. We'll send tomorrow's 06:30 GMT digest and every one for 7 days.</p>
+    <a class="btn primary js-sample" id="sample-btn" href="#">Request 7-day sample digest</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Sources: The London Gazette, Companies House and UK local-authority planning registers. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Information is provided for business-development purposes only and is not legal, financial or credit advice; always verify against the linked source before acting.</p>
+  <p>© 2026 UK Trigger Feed · Sample figures from the live run of 2 Dec 2026 (window 25 Nov – 2 Dec 2026).</p>
+</div></footer>
+
+<script>
+  /* ================= CONFIG — ROBBIE: EDIT THESE ================= */
+  const CONFIG = {
+    CONTACT_EMAIL: "robbie@poseidonsquared.com",   // <- your chosen inbox
+    STRIPE_BOTH: "",        // <- optional Stripe Payment Link for £299/mo (both tracks)
+    STRIPE_INSOLVENCY: "",  // <- optional Stripe Payment Link for £199/mo (Track 1)
+    STRIPE_PLANNING: ""     // <- optional Stripe Payment Link for £199/mo (Track 2)
+  };
+  /* ============================================================== */
+  (function(){
+    var placeholder = CONFIG.CONTACT_EMAIL.indexOf("REPLACE_WITH") === 0;
+    if (placeholder) document.getElementById("setup").style.display = "block";
+    var subject = encodeURIComponent("7-day sample digest request");
+    var body = encodeURIComponent("Hi,\n\nPlease send me the 7-day sample digest.\n\nTrack (insolvency / planning-HMO / both):\nMy firm and patch (region / sector):\n\nThanks");
+    var mailto = "mailto:" + CONFIG.CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+    document.querySelectorAll(".js-sample").forEach(function(a){
+      if (a.getAttribute("href") === "#sample-cta") return;      // header/hero buttons scroll to the CTA block
+      a.href = mailto;
+    });
+    document.getElementById("sample-btn").href = mailto;
+    var links = {both: CONFIG.STRIPE_BOTH, insolvency: CONFIG.STRIPE_INSOLVENCY, planning: CONFIG.STRIPE_PLANNING};
+    document.querySelectorAll(".js-join").forEach(function(a){
+      var l = links[a.dataset.plan];
+      if (l) { a.href = l; a.target = "_blank"; a.rel = "noopener"; }
+      else { a.href = mailto; }
+    });
+  })();
+</script>
+</body>
+</html>
