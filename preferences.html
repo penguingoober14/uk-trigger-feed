@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage your UK Trigger Feed preferences</title>
+<meta name="description" content="Choose which UK Trigger Feed notices you get, when they arrive, and how they are delivered. No login required.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a33; --panel2:#17213f; --ink:#e8ecf8; --mute:#9aa6c7;
+    --line:#26325a; --accent:#5eead4; --accent2:#818cf8; --warn:#fde68a; --good:#86efac;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  #setup{display:none;background:var(--warn);color:#3b2f00;font-size:14px;padding:8px 20px;text-align:center;font-weight:600}
+  header.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{font-weight:800;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;border:1px solid transparent;cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07101f}
+  .btn.primary:hover{text-decoration:none;filter:brightness(1.08)}
+  .btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn.ghost:hover{text-decoration:none;border-color:var(--accent)}
+  .hero{padding:56px 0 40px}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:4px 10px;border-radius:99px;background:var(--panel)}
+  h1{font-size:clamp(32px,5.4vw,56px);line-height:1.06;letter-spacing:-.03em;margin:18px 0 16px}
+  h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:19px;color:var(--mute);max-width:720px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:36px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat b{display:block;font-size:30px;letter-spacing:-.02em}
+  .stat span{color:var(--mute);font-size:13px}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--mute);margin:0 0 24px;max-width:760px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h3{margin:6px 0 8px;font-size:21px}
+  .tag{font-size:12px;color:var(--accent2);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  ul.tick{list-style:none;padding:0;margin:12px 0 0}
+  ul.tick li{padding-left:24px;position:relative;margin:7px 0;color:#d5dcf2}
+  ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:800}
+  .who{margin-top:14px;font-size:14px;color:var(--mute)}
+  .who b{color:var(--ink)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--panel2);color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#1c2a52;color:#bcd0ff;white-space:nowrap}
+  .pill.red{background:#3a1d2b;color:#ffb4c2} .pill.amber{background:#3a2f12;color:#ffd98a} .pill.green{background:#143326;color:#9af0bd}
+  .note{font-size:13px;color:var(--mute);margin-top:10px}
+  .price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+  .plan.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .plan .badge{position:absolute;top:-12px;right:18px;background:var(--accent);color:#07101f;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+  .amt{font-size:42px;font-weight:800;letter-spacing:-.03em}
+  .amt small{font-size:15px;color:var(--mute);font-weight:500}
+  .plan .btn{margin-top:16px;width:100%;text-align:center}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--mute);margin:10px 0 0}
+  footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+  .closing{background:linear-gradient(135deg,#10234a,#1a1550);border:1px solid var(--line);border-radius:20px;padding:34px;text-align:center}
+  .closing h2{margin-bottom:10px}
+  @media(max-width:560px){.hero{padding-top:30px}.amt{font-size:36px}}
+
+  .pref-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;max-width:720px}
+  form.prefs label.block, .field > span.lbl{display:block;font-weight:700;margin:0 0 6px}
+  .field{margin:22px 0}
+  .hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+  .checks{display:grid;gap:8px}
+  .checks label, .radios label, .toggle{display:flex;gap:10px;align-items:flex-start;color:#d5dcf2;font-weight:500}
+  input[type=text], input[type=email]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px 14px;font:inherit}
+  input[type=text]:focus, input[type=email]:focus{outline:2px solid var(--accent);border-color:transparent}
+  .radios{display:grid;gap:8px}
+  .toggle-row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+  .msg{border-radius:12px;padding:12px 14px;margin:0 0 18px;font-weight:600}
+  .msg.ok{background:rgba(134,239,172,.15);color:var(--good);border:1px solid rgba(134,239,172,.35)}
+  .msg.err{background:rgba(253,230,138,.12);color:var(--warn);border:1px solid rgba(253,230,138,.35)}
+  .msg.info{background:var(--panel2);color:var(--mute);border:1px solid var(--line);font-weight:500}
+  .who{color:var(--mute);font-size:14px;margin:8px 0 0}
+  button.btn{font:inherit}
+  button.btn:disabled{opacity:.55;cursor:wait}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="https://lgwup.poseidonsquared.com/">UK&nbsp;<span>Trigger</span>&nbsp;Feed</a>
+    <a class="btn ghost" href="mailto:robbie@poseidonsquared.com">Contact Robbie</a>
+  </header>
+
+  <section class="hero" style="padding:32px 0 24px">
+    <span class="eyebrow">Passwordless preferences</span>
+    <h1 style="font-size:clamp(28px,4vw,40px)">Manage your <em>filters, schedule &amp; delivery</em></h1>
+    <p class="lede">Tell us what you want to see, when you want it, and whether to attach a CSV or CC a colleague. Changes apply from the next send. No password needed — this page is tied to the unique link in your email.</p>
+    <p class="who" id="who" hidden></p>
+  </section>
+
+  <div id="banner" class="msg info" hidden></div>
+
+  <div class="pref-card" id="panel">
+    <p class="hint">Loading your settings…</p>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <p>Sources: The London Gazette, Companies House and UK local-authority planning registers. Information is provided for business-development purposes only and is not legal, financial or credit advice.</p>
+  <p>© 2026 UK Trigger Feed · Poseidon Squared Ventures Limited · <a href="mailto:robbie@poseidonsquared.com">robbie@poseidonsquared.com</a></p>
+</div></footer>
+
+<script>
+(function(){
+  var API = "https://qawivnfzyqayhddlhssd.supabase.co/functions/v1/uk-leads-preferences";
+  var CONTACT = "robbie@poseidonsquared.com";
+  var TYPES = [
+    {id:"winding_up_petition", label:"Winding-up petitions"},
+    {id:"administration", label:"Administrations"},
+    {id:"cva_liquidation", label:"CVAs &amp; liquidations"},
+    {id:"planning_hmo", label:"Planning &amp; HMO applications"}
+  ];
+  var CADENCES = [
+    {id:"daily_morning", label:"Daily morning digest", hint:"Around 6–7am UK, every day there are new leads."},
+    {id:"twice_daily", label:"Twice daily", hint:"Morning digest plus a late-afternoon catch-up."},
+    {id:"instant", label:"Instant alerts", hint:"As notices drop, typically within 15–30 minutes of publication."}
+  ];
+  var params = new URLSearchParams(location.search);
+  var token = (params.get("token") || "").trim();
+  var panel = document.getElementById("panel");
+  var banner = document.getElementById("banner");
+  var who = document.getElementById("who");
+
+  function showBanner(kind, text){
+    banner.hidden = !text;
+    banner.className = "msg " + (kind || "info");
+    banner.textContent = text || "";
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; });
+  }
+  function csvList(arr){ return (arr || []).join(", "); }
+  function parseList(val){
+    return val.split(/[,\n;]+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  if (!token){
+    panel.innerHTML = '<p>Open this page from the <strong>Manage filters &amp; schedule</strong> link at the bottom of any UK Trigger Feed email.</p>'
+      + '<p class="hint">If you cannot find the link, email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> and I will send you a fresh one.</p>';
+    return;
+  }
+
+  function renderForm(data){
+    var p = data.preferences || {};
+    who.hidden = false;
+    who.textContent = "Signed in as " + (data.email_masked || "your account")
+      + (data.status ? " · " + data.status : "")
+      + (data.tracks && data.tracks.length ? " · tracks: " + data.tracks.join(", ") : "") + ".";
+    var typeChecks = TYPES.map(function(t){
+      var on = (p.notice_types || []).indexOf(t.id) >= 0;
+      return '<label><input type="checkbox" name="notice_types" value="' + t.id + '"' + (on ? " checked" : "") + '> <span>' + t.label + '</span></label>';
+    }).join("");
+    var radios = CADENCES.map(function(c){
+      var on = (p.cadence || "daily_morning") === c.id;
+      return '<label><input type="radio" name="cadence" value="' + c.id + '"' + (on ? " checked" : "") + '> <span><strong>' + c.label + '</strong><br><span class="hint" style="margin:0">' + c.hint + '</span></span></label>';
+    }).join("");
+    var includeCsv = p.include_csv !== false;
+    var paused = !!p.paused;
+    panel.innerHTML = '<form class="prefs" id="pref-form">'
+      + '<div class="field"><span class="lbl">Notice types</span><p class="hint">Leave all unticked to receive every notice in the tracks you subscribe to.</p><div class="checks">' + typeChecks + '</div></div>'
+      + '<div class="field"><label class="block" for="postcodes">Postcode prefixes</label><p class="hint">Up to 30 areas or districts, comma-separated. Examples: SW, SE, M, B, WV10. Leave blank for the whole UK.</p>'
+      + '<input id="postcodes" name="postcodes" type="text" autocomplete="off" value="' + escapeHtml(csvList(p.postcodes)) + '" placeholder="SW, SE, M, B"></div>'
+      + '<div class="field"><label class="block" for="keywords">Keywords / lenders</label><p class="hint">Up to 30 words or names matched against company, SIC, charge holders, practitioner and description. Examples: HSBC, Barclays, hospitality.</p>'
+      + '<input id="keywords" name="keywords" type="text" autocomplete="off" value="' + escapeHtml(csvList(p.keywords)) + '" placeholder="HSBC, Barclays, hospitality"></div>'
+      + '<div class="field"><span class="lbl">Delivery cadence</span><div class="radios">' + radios + '</div></div>'
+      + '<div class="toggle-row"><label class="toggle" for="include_csv"><span><strong>Attach a CSV</strong><br><span class="hint" style="margin:0">A spreadsheet of the same leads, ready to forward or drop into Excel.</span></span></label>'
+      + '<input id="include_csv" name="include_csv" type="checkbox"' + (includeCsv ? " checked" : "") + '></div>'
+      + '<div class="field"><label class="block" for="cc_emails">CC colleagues or a Teams channel</label><p class="hint">Up to 5 email addresses, comma-separated. Microsoft Teams channels have their own email address.</p>'
+      + '<input id="cc_emails" name="cc_emails" type="text" autocomplete="off" value="' + escapeHtml(csvList(p.cc_emails)) + '" placeholder="colleague@firm.co.uk"></div>'
+      + '<div class="toggle-row"><label class="toggle" for="paused"><span><strong>Pause delivery</strong><br><span class="hint" style="margin:0">Stop emails until you unpause. This does not cancel billing — use the link in your Stripe receipt for that.</span></span></label>'
+      + '<input id="paused" name="paused" type="checkbox"' + (paused ? " checked" : "") + '></div>'
+      + '<div class="actions"><button class="btn primary" type="submit" id="save">Save preferences</button>'
+      + '<a class="btn ghost" href="https://lgwup.poseidonsquared.com/">Back to UK Trigger Feed</a></div>'
+      + '</form>';
+    document.getElementById("pref-form").addEventListener("submit", onSave);
+  }
+
+  function gather(){
+    var types = [];
+    document.querySelectorAll('input[name="notice_types"]:checked').forEach(function(el){ types.push(el.value); });
+    var cadenceEl = document.querySelector('input[name="cadence"]:checked');
+    return {
+      notice_types: types,
+      postcodes: parseList(document.getElementById("postcodes").value),
+      keywords: parseList(document.getElementById("keywords").value),
+      cadence: cadenceEl ? cadenceEl.value : "daily_morning",
+      include_csv: document.getElementById("include_csv").checked,
+      cc_emails: parseList(document.getElementById("cc_emails").value),
+      paused: document.getElementById("paused").checked
+    };
+  }
+
+  function onSave(ev){
+    ev.preventDefault();
+    var btn = document.getElementById("save");
+    btn.disabled = true;
+    btn.textContent = "Saving…";
+    showBanner("", "");
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: token, preferences: gather() })
+    }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        if (!res.ok || !res.j.ok) throw new Error((res.j && res.j.error) || "Could not save");
+        showBanner("ok", "Saved. Your next email will follow these settings.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      })
+      .catch(function(err){
+        showBanner("err", (err && err.message ? err.message : "Could not save") + ". If it keeps happening, email " + CONTACT + ".");
+      })
+      .then(function(){ btn.disabled = false; btn.textContent = "Save preferences"; });
+  }
+
+  fetch(API + "?token=" + encodeURIComponent(token), { method: "GET" })
+    .then(function(r){ return r.json().then(function(j){ return { status: r.status, j: j }; }); })
+    .then(function(res){
+      if (res.status === 404 || (res.j && res.j.ok === false)) {
+        panel.innerHTML = '<p>This preferences link is not recognised, or it has been replaced.</p>'
+          + '<p class="hint">Open the latest link from the bottom of any UK Trigger Feed email, or write to <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>.</p>';
+        return;
+      }
+      if (!res.j || !res.j.ok) throw new Error((res.j && res.j.error) || "Could not load settings");
+      renderForm(res.j);
+    })
+    .catch(function(){
+      panel.innerHTML = '<p>We could not load your settings just now.</p>'
+        + '<p class="hint">Please refresh, or email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> and I will fix it.</p>';
+    });
+})();
+</script>
+</body>
+</html>
